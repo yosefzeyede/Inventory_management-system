@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Fashion Inventory Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <img src="images/logo.png" alt="Company Logo" class="logo">
+                <h2>Fashion Inventory Management System</h2>
+                <p>Please login to continue</p>
+            </div>
+            <form id="loginForm" action="php/login.php" method="POST">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required minlength="3" placeholder="Enter your username (min 3 characters)">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required minlength="4" placeholder="Enter your password (min 4 characters)">
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            
+            <div class="register-section">
+                <p>Don't have an account?</p>
+                <button id="showRegisterForm" class="register-btn">Create New Account</button>
+            </div>
+
+            <!-- Registration Form (Hidden by default) -->
+            <form id="registerForm" action="php/register.php" method="POST" style="display: none;">
+                <h3>Create New Account</h3>
+                <div class="form-group">
+                    <label for="reg_username">Username</label>
+                    <input type="text" id="reg_username" name="username" required minlength="3" placeholder="Choose username (min 3 characters)">
+                </div>
+                <div class="form-group">
+                    <label for="reg_password">Password</label>
+                    <input type="password" id="reg_password" name="password" required minlength="4" placeholder="Choose password (min 4 characters)">
+                </div>
+                <div class="form-group">
+                    <label for="reg_email">Email (Optional)</label>
+                    <input type="email" id="reg_email" name="email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="reg_role">Account Type</label>
+                    <select id="reg_role" name="role" required>
+                        <option value="customer">Customer (Browse & Shop)</option>
+                        <option value="admin">Admin (Full Access)</option>
+                    </select>
+                </div>
+                <button type="submit" class="register-btn">Create Account</button>
+                <button type="button" id="cancelRegister" class="cancel-btn">Cancel</button>
+            </form>
+            <div class="login-footer">
+                <div class="login-links">
+                    <a href="index.html" class="back-link">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/login.js"></script>
+</body>
+</html>

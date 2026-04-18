@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Fashion Inventory Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <div class="nav-header">
+                <img src="images/logo.png" alt="Logo" class="nav-logo">
+                <h3>Fashion Inventory</h3>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="active"><i class="icon">📊</i> Dashboard</a></li>
+                <li><a href="products.html"><i class="icon">👕</i> Clothing Items</a></li>
+                <li><a href="suppliers.html"><i class="icon">🏢</i> Suppliers</a></li>
+                <li><a href="stock.html"><i class="icon">📋</i> Stock Management</a></li>
+                <li><a href="reports.html"><i class="icon">📈</i> Reports</a></li>
+                <li><a href="php/logout.php"><i class="icon">🚪</i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3 id="totalProducts">0</h3>
+                        <p>Total Products</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-info">
+                        <h3 id="lowStock">0</h3>
+                        <p>Low Stock Items</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-info">
+                        <h3 id="totalSuppliers">0</h3>
+                        <p>Total Suppliers</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3 id="totalValue">ETB0</h3>
+                        <p>Total Inventory Value</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="dashboard-section">
+                <h2>Recent Activities</h2>
+                <div class="activity-list" id="recentActivities">
+                    <!-- Activities will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Low Stock Alert -->
+            <div class="dashboard-section">
+                <h2>Low Stock Alert</h2>
+                <div class="alert-list" id="lowStockAlert">
+                    <!-- Low stock items will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

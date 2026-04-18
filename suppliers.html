@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suppliers - Inventory Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <div class="nav-header">
+                <img src="images/logo.png" alt="Logo" class="nav-logo">
+                <h3>Inventory System</h3>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html"><i class="icon">📊</i> Dashboard</a></li>
+                <li><a href="products.html"><i class="icon">📦</i> Products</a></li>
+                <li><a href="suppliers.html" class="active"><i class="icon">🏢</i> Suppliers</a></li>
+                <li><a href="stock.html"><i class="icon">📋</i> Stock Management</a></li>
+                <li><a href="reports.html"><i class="icon">📈</i> Reports</a></li>
+                <li><a href="php/logout.php"><i class="icon">🚪</i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Suppliers Management</h1>
+                <button class="btn btn-primary" onclick="openAddSupplierModal()">Add New Supplier</button>
+            </header>
+
+            <!-- Search Section -->
+            <div class="search-filter-section">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search suppliers..." onkeyup="searchSuppliers()">
+                </div>
+            </div>
+
+            <!-- Suppliers Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Supplier ID</th>
+                            <th>Name</th>
+                            <th>Contact Person</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="suppliersTableBody">
+                        <!-- Suppliers will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Supplier Modal -->
+    <div id="supplierModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSupplierModal()">&times;</span>
+            <h2 id="modalTitle">Add New Supplier</h2>
+            <form id="supplierForm">
+                <input type="hidden" id="supplierId" name="supplierId">
+                <div class="form-group">
+                    <label for="supplierName">Supplier Name</label>
+                    <input type="text" id="supplierName" name="supplierName" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactPerson">Contact Person</label>
+                    <input type="text" id="contactPerson" name="contactPerson" required>
+                </div>
+                <div class="form-group">
+                    <label for="supplierEmail">Email</label>
+                    <input type="email" id="supplierEmail" name="supplierEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="supplierPhone">Phone</label>
+                    <input type="tel" id="supplierPhone" name="supplierPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="supplierAddress">Address</label>
+                    <textarea id="supplierAddress" name="supplierAddress" rows="3" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="closeSupplierModal()">Cancel</button>
+                    <button type="submit">Save Supplier</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/suppliers.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Inventory Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <div class="nav-header">
+                <img src="images/logo.png" alt="Logo" class="nav-logo">
+                <h3>Inventory System</h3>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html"><i class="icon">📊</i> Dashboard</a></li>
+                <li><a href="products.html"><i class="icon">👕</i> Clothing Items</a></li>
+                <li><a href="suppliers.html"><i class="icon">🏢</i> Suppliers</a></li>
+                <li><a href="stock.html"><i class="icon">📋</i> Stock Management</a></li>
+                <li><a href="reports.html" class="active"><i class="icon">📈</i> Reports</a></li>
+                <li><a href="php/logout.php"><i class="icon">🚪</i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Reports & Analytics</h1>
+                <div class="report-actions">
+                    <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                    <button class="btn btn-success" onclick="exportReport()">Export to PDF</button>
+                </div>
+            </header>
+
+            <!-- Report Filters -->
+            <div class="report-filters">
+                <div class="filter-section">
+                    <h3>Report Filters</h3>
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label for="reportType">Report Type</label>
+                            <select id="reportType" onchange="updateReportData()">
+                                <option value="inventory">Inventory Summary</option>
+                                <option value="low_stock">Low Stock Report</option>
+                                <option value="supplier">Supplier Report</option>
+                                <option value="category">Category Analysis</option>
+                                <option value="value">Inventory Value Report</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="dateFrom">From Date</label>
+                            <input type="date" id="dateFrom" onchange="updateReportData()">
+                        </div>
+                        <div class="filter-group">
+                            <label for="dateTo">To Date</label>
+                            <input type="date" id="dateTo" onchange="updateReportData()">
+                        </div>
+                        <div class="filter-group">
+                            <label for="categoryFilter">Category</label>
+                            <select id="categoryFilter" onchange="updateReportData()">
+                                <option value="">All Categories</option>
+                                <option value="Men's Clothing">Men's Clothing</option>
+                                <option value="Women's Clothing">Women's Clothing</option>
+                                <option value="Kids Clothing">Kids Clothing</option>
+                                <option value="Footwear">Footwear</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Sportswear">Sportswear</option>
+                                <option value="Formal Wear">Formal Wear</option>
+                                <option value="Casual Wear">Casual Wear</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Summary Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3 id="reportTotalItems">0</h3>
+                        <p>Total Items</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3 id="reportTotalValue">ETB0</h3>
+                        <p>Total Value</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-info">
+                        <h3 id="reportLowStock">0</h3>
+                        <p>Low Stock Items</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-info">
+                        <h3 id="reportSuppliers">0</h3>
+                        <p>Active Suppliers</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Content -->
+            <div class="dashboard-section">
+                <h2 id="reportTitle">Inventory Summary Report</h2>
+                <div class="report-content">
+                    <div class="table-container">
+                        <table class="data-table" id="reportTable">
+                            <thead id="reportTableHead">
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Category</th>
+                                    <th>Current Stock</th>
+                                    <th>Unit Price</th>
+                                    <th>Total Value</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTableBody">
+                                <!-- Report data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="dashboard-section">
+                <h2>Visual Analytics</h2>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Stock Levels by Category</h3>
+                        <div class="chart-placeholder" id="categoryChart">
+                            <div class="chart-bar" style="height: 80%; background: #007bff;">
+                                <span>Men's Clothing</span>
+                                <span>320 items</span>
+                            </div>
+                            <div class="chart-bar" style="height: 60%; background: #28a745;">
+                                <span>Women's Clothing</span>
+                                <span>240 items</span>
+                            </div>
+                            <div class="chart-bar" style="height: 40%; background: #ffc107;">
+                                <span>Footwear</span>
+                                <span>160 items</span>
+                            </div>
+                            <div class="chart-bar" style="height: 30%; background: #dc3545;">
+                                <span>Accessories</span>
+                                <span>120 items</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Inventory Value Distribution</h3>
+                        <div class="chart-placeholder" id="valueChart">
+                            <div class="pie-chart">
+                                <div class="pie-slice" style="--percentage: 40; --color: #007bff;">40%</div>
+                                <div class="pie-slice" style="--percentage: 30; --color: #28a745;">30%</div>
+                                <div class="pie-slice" style="--percentage: 20; --color: #ffc107;">20%</div>
+                                <div class="pie-slice" style="--percentage: 10; --color: #dc3545;">10%</div>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #007bff;"></span>
+                                    <span>Men's Clothing (40%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #28a745;"></span>
+                                    <span>Women's Clothing (30%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #ffc107;"></span>
+                                    <span>Footwear (20%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #dc3545;"></span>
+                                    <span>Accessories (10%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/reports.js"></script>
+</body>
+</html>
